@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rasol Digital Academy – Registration Form</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #e8f0f2;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        width: 480px;
+        margin: 40px auto;
+        background: white;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.12);
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #222;
+        font-size: 22px;
+    }
+    label {
+        font-weight: bold;
+        color: #333;
+        font-size: 14px;
+    }
+    input, select, textarea {
+        width: 100%;
+        padding: 11px;
+        margin-top: 5px;
+        margin-bottom: 17px;
+        border: 1px solid #bbb;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+    button {
+        width: 100%;
+        background: #009688;
+        color: white;
+        padding: 14px;
+        border: none;
+        font-size: 17px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    button:hover {
+        background: #00796B;
+    }
+    .logo {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+    .logo img {
+        width: 130px;
+        border-radius: 6px;
+    }
+</style>
+
+<script>
+function sendToWhatsApp() {
+    var name = document.getElementById("name").value;
+    var phone = document.getElementById("phone").value;
+    var gender = document.getElementById("gender").value;
+    var age = document.getElementById("age").value;
+    var address = document.getElementById("address").value;
+    var guardian = document.getElementById("guardian").value;
+    var guardianPhone = document.getElementById("guardianPhone").value;
+    var course = document.getElementById("course").value;
+    var experience = document.getElementById("experience").value;
+
+    var admin = "2349024878084";
+
+    var message =
+        "📌 *NEW STUDENT REGISTRATION – RASOL DIGITAL ACADEMY* \n\n" +
+        "👤 *Full Name:* " + name + "\n" +
+        "📞 *Phone:* " + phone + "\n" +
+        "⚧ *Gender:* " + gender + "\n" +
+        "🎂 *Age:* " + age + "\n" +
+        "🏠 *Address:* " + address + "\n\n" +
+        "👨‍👩‍👧 *Parent/Guardian:* " + guardian + "\n" +
+        "📞 *Guardian Phone:* " + guardianPhone + "\n\n" +
+        "💻 *Selected Course:* " + course + "\n" +
+        "📚 *Previous Experience:* " + experience + "\n\n" +
+        "✔ Submitted via Rasol Digital Academy Online Form.";
+
+    var url = "https://web.whatsapp.com/send?phone=" + admin + "&text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</head>
+<body>
+
+<div class="container">
+    <div class="logo">
+        <img src="rasol-logo.jpg" alt="Academy Logo">
+    </div>
+
+    <h2>Rasol Digital Academy Registration Form</h2>
+
+    <form onsubmit="sendToWhatsApp(); return false;">
+
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter full name" required>
+
+        <label>Phone Number</label>
+        <input type="text" id="phone" placeholder="070xxx / 081xxx" required>
+
+        <label>Gender</label>
+        <select id="gender" required>
+            <option value="">Select gender</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+
+        <label>Age</label>
+        <input type="number" id="age" placeholder="Enter your age" required>
+
+        <label>Home Address</label>
+        <input type="text" id="address" placeholder="Enter your address" required>
+
+        <label>Parent/Guardian Name</label>
+        <input type="text" id="guardian" placeholder="Enter parent or guardian name">
+
+        <label>Guardian Phone Number</label>
+        <input type="text" id="guardianPhone" placeholder="080...">
+
+        <label>Select Course</label>
+        <select id="course" required>
+            <option value="">Choose course</option>
+            <option>Computer Training</option>
+            <option>Graphics Design</option>
+            <option>Web Design</option>
+            <option>Office Management</option>
+            <option>Data Processing</option>
+            <option>Cyber Café Skills</option>
+        </select>
+
+        <label>Previous Computer Experience</label>
+        <textarea id="experience" placeholder="Write if you have used a computer before (optional)" rows="3"></textarea>
+
+        <button type="submit">Submit Registration</button>
+    </form>
+</div>
+
+</body>
+</html>
